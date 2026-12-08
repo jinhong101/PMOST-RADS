@@ -1,0 +1,7 @@
+# Runtime: CPython 3.11.9 (see .python-version)
+lightgbm==4.6.0
+numpy==2.3.4
+pandas==2.3.3
+scikit-learn==1.8.0
+scipy==1.17.0
+matplotlib==3.10.8
