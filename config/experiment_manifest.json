@@ -1,0 +1,1212 @@
+{
+  "experiment": "PMOST-RADS measured-H strict reanalysis",
+  "primary_reference_rule": "H_F_MDS_QC == 0",
+  "primary_reference_interpretation": "EC-measured H records only",
+  "sensitivity_reference_rule": "H_F_MDS_QC in {0, 1}",
+  "input_qc_sensitivity_rule": "H_F_MDS_QC == 0 and G_F_MDS_QC, TA_F_MDS_QC, SW_IN_F_QC in {0, 1}",
+  "H_model": "unweighted dual-path LightGBM, fusion 0.35/0.65",
+  "H_model_parameters": {
+    "objective": "regression",
+    "n_estimators": 240,
+    "learning_rate": 0.045,
+    "num_leaves": 24,
+    "min_child_samples": 120,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 10.0,
+    "random_state": 20261001,
+    "n_jobs": -1,
+    "verbose": -1,
+    "subsample_freq": 1
+  },
+  "risk_model_parameters": {
+    "objective": "quantile",
+    "alpha": 0.8,
+    "n_estimators": 320,
+    "learning_rate": 0.04,
+    "num_leaves": 24,
+    "min_child_samples": 250,
+    "subsample": 0.85,
+    "colsample_bytree": 0.9,
+    "reg_lambda": 10.0,
+    "random_state": 20264001,
+    "n_jobs": -1,
+    "verbosity": -1,
+    "subsample_freq": 1
+  },
+  "row_subsampling_note": "subsample_freq=1 was added so the documented subsample=0.85 is effective",
+  "random_retention_repeats": 500,
+  "random_retention_seed_internal": 20260711,
+  "random_retention_seed_external": 20260722,
+  "strict_two_level_site_exclusion": true,
+  "external_H_used_for_training_or_rule_fitting": false,
+  "n_H_features": 128,
+  "H_features": [
+    "H_PMOST_iterative",
+    "TA_F_MDS",
+    "PA_F",
+    "USTAR",
+    "WS",
+    "SW_IN_F",
+    "NETRAD",
+    "G_F_MDS",
+    "LW_IN",
+    "LW_OUT",
+    "T_rad_K",
+    "rho",
+    "rah_iterative",
+    "L",
+    "epsilon",
+    "kB_inv",
+    "HEIGHTC_m",
+    "z_H_m",
+    "z_USTAR_m",
+    "d_m",
+    "z0m_m",
+    "z0h_m",
+    "z_minus_d_m",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "TA_K",
+    "T_rad_minus_TA",
+    "abs_T_rad_minus_TA",
+    "available_energy",
+    "radiation_surplus_lw",
+    "pmost_available_energy_ratio",
+    "tgrad_available_energy_ratio",
+    "ustar_ws_ratio",
+    "inv_rah_iterative",
+    "log_rah_iterative",
+    "inv_abs_L",
+    "stable_flag",
+    "unstable_flag",
+    "low_turbulence_flag",
+    "high_radiation_flag",
+    "ustar_x_tgrad",
+    "ws_x_tgrad",
+    "available_energy_x_inv_rah",
+    "height_to_measurement_ratio",
+    "z0h_to_z_ratio",
+    "USTAR_roll3_mean",
+    "USTAR_roll6_mean",
+    "WS_roll3_mean",
+    "WS_roll6_mean",
+    "SW_IN_F_roll3_mean",
+    "SW_IN_F_roll6_mean",
+    "NETRAD_roll3_mean",
+    "NETRAD_roll6_mean",
+    "available_energy_roll3_mean",
+    "available_energy_roll6_mean",
+    "T_rad_minus_TA_roll3_mean",
+    "T_rad_minus_TA_roll6_mean",
+    "mod13_blue_reflectance",
+    "mod13_mir_reflectance",
+    "mod13_nir_reflectance",
+    "mod13_pixel_reliability",
+    "mod13_red_reflectance",
+    "mod13_relative_azimuth_angle",
+    "mod13_sun_zenith_angle",
+    "mod13_view_zenith_angle",
+    "mod13_vi_quality",
+    "mod13_ndvi",
+    "mod13_evi",
+    "mod13_composite_day_of_the_year",
+    "mod13_nirv",
+    "mod13_simple_ndvi_from_reflectance",
+    "mod11_clear_sky_days",
+    "mod11_clear_sky_nights",
+    "mod11_day_view_angl",
+    "mod11_day_view_time",
+    "mod11_emis_31",
+    "mod11_emis_32",
+    "mod11_night_view_angl",
+    "mod11_night_view_time",
+    "mod11_qc_day",
+    "mod11_qc_night",
+    "mod11_lst_day_1km",
+    "mod11_lst_night_1km",
+    "mod11_lst_diurnal_range",
+    "mod11_lst_day_minus_ta",
+    "mod11_lst_night_minus_ta",
+    "modis_lst_day_x_ndvi",
+    "modis_dtr_x_nirv",
+    "mod11_lst_day_1km_site_pct",
+    "mod11_lst_day_1km_site_z",
+    "mod11_lst_night_1km_site_pct",
+    "mod11_lst_night_1km_site_z",
+    "mod11_lst_diurnal_range_site_pct",
+    "mod11_lst_diurnal_range_site_z",
+    "mod11_lst_day_minus_ta_site_pct",
+    "mod11_lst_day_minus_ta_site_z",
+    "mod13_ndvi_site_pct",
+    "mod13_ndvi_site_z",
+    "mod13_evi_site_pct",
+    "mod13_evi_site_z",
+    "mod13_nirv_site_pct",
+    "mod13_nirv_site_z",
+    "met_wd_sin",
+    "met_wd_cos",
+    "met_swc_mean",
+    "met_swc_min",
+    "met_swc_max",
+    "met_swc_range",
+    "met_swc_valid_n",
+    "met_ts_mean",
+    "met_ts_min",
+    "met_ts_max",
+    "met_ts_range",
+    "met_ts_valid_n",
+    "hr_HLSL30_020_B04",
+    "hr_HLSL30_020_B05",
+    "hr_HLSL30_020_B06",
+    "hr_HLSL30_020_B07",
+    "hr_HLSL30_020_Fmask",
+    "hr_HLSL30_VI_020_EVI",
+    "hr_HLSL30_VI_020_NDMI",
+    "hr_HLSL30_VI_020_NDVI",
+    "hr_HLSL30_VI_020_NDWI",
+    "hr_HLSL30_VI_020_SAVI",
+    "hr_ndvi_from_hls",
+    "hr_ndwi_like"
+  ],
+  "high_resolution_feature_columns": [
+    "hr_HLSL30_020_B04",
+    "hr_HLSL30_020_B05",
+    "hr_HLSL30_020_B06",
+    "hr_HLSL30_020_B07",
+    "hr_HLSL30_020_Fmask",
+    "hr_HLSL30_VI_020_EVI",
+    "hr_HLSL30_VI_020_NDMI",
+    "hr_HLSL30_VI_020_NDVI",
+    "hr_HLSL30_VI_020_NDWI",
+    "hr_HLSL30_VI_020_SAVI",
+    "hr_ndvi_from_hls",
+    "hr_ndwi_like"
+  ],
+  "software": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "lightgbm": "4.6.0",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0"
+  },
+  "risk_analysis": {
+    "fixed_edges": [
+      null,
+      -11.652398080467112,
+      -0.10124856604042237,
+      10.343254830612935,
+      25.846772479250223,
+      49.92852684985094,
+      84.66914153652154,
+      141.5988907802776,
+      null
+    ],
+    "thresholds": {
+      "0.8": {
+        "0": 0.8532701962585125,
+        "1": 0.8308354951092545,
+        "2": 0.8250925619473208,
+        "3": 0.8126012186978022,
+        "4": 0.8385602148055753,
+        "5": 0.8590793585304887,
+        "6": 0.8428873917422246,
+        "7": 0.7914085869555321
+      },
+      "0.85": {
+        "0": 0.8935025431738394,
+        "1": 0.8725280011265033,
+        "2": 0.8688313029090322,
+        "3": 0.8592360364469933,
+        "4": 0.8806098078995147,
+        "5": 0.8849152003370799,
+        "6": 0.867332138933171,
+        "7": 0.8207810610609246
+      },
+      "0.9": {
+        "0": 0.9322997533864911,
+        "1": 0.913791617876234,
+        "2": 0.9112676397449911,
+        "3": 0.9074222899978522,
+        "4": 0.9229095099186378,
+        "5": 0.9150811435104338,
+        "6": 0.8983347282628481,
+        "7": 0.8519352733944981
+      }
+    },
+    "strict_nested_H_error_audit": [
+      {
+        "excluded_pair": [
+          "DE-Geb",
+          "DE-Kli"
+        ],
+        "H_training_sites": [
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "H_train_n": 160689,
+        "site_a": "DE-Geb",
+        "site_a_n": 90408,
+        "site_a_RMSE": 30.276547395533747,
+        "site_b": "DE-Kli",
+        "site_b_n": 53380,
+        "site_b_RMSE": 35.24768264452986
+      },
+      {
+        "excluded_pair": [
+          "DE-Geb",
+          "US-CRT"
+        ],
+        "H_training_sites": [
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "H_train_n": 193037,
+        "site_a": "DE-Geb",
+        "site_a_n": 90408,
+        "site_a_RMSE": 28.447694047966788,
+        "site_b": "US-CRT",
+        "site_b_n": 21032,
+        "site_b_RMSE": 39.33299334865578
+      },
+      {
+        "excluded_pair": [
+          "DE-Geb",
+          "US-Ne1"
+        ],
+        "H_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "H_train_n": 168746,
+        "site_a": "DE-Geb",
+        "site_a_n": 90408,
+        "site_a_RMSE": 27.49721099213943,
+        "site_b": "US-Ne1",
+        "site_b_n": 45323,
+        "site_b_RMSE": 25.675892743252696
+      },
+      {
+        "excluded_pair": [
+          "DE-Geb",
+          "US-Ne2"
+        ],
+        "H_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "H_train_n": 166640,
+        "site_a": "DE-Geb",
+        "site_a_n": 90408,
+        "site_a_RMSE": 27.28332754891724,
+        "site_b": "US-Ne2",
+        "site_b_n": 47429,
+        "site_b_RMSE": 25.096324628687203
+      },
+      {
+        "excluded_pair": [
+          "DE-Geb",
+          "US-Ne3"
+        ],
+        "H_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "H_train_n": 167164,
+        "site_a": "DE-Geb",
+        "site_a_n": 90408,
+        "site_a_RMSE": 27.059566645984447,
+        "site_b": "US-Ne3",
+        "site_b_n": 46905,
+        "site_b_RMSE": 23.941898259945276
+      },
+      {
+        "excluded_pair": [
+          "DE-Kli",
+          "US-CRT"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "H_train_n": 230065,
+        "site_a": "DE-Kli",
+        "site_a_n": 53380,
+        "site_a_RMSE": 30.75824984839401,
+        "site_b": "US-CRT",
+        "site_b_n": 21032,
+        "site_b_RMSE": 38.67098003484314
+      },
+      {
+        "excluded_pair": [
+          "DE-Kli",
+          "US-Ne1"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "H_train_n": 205774,
+        "site_a": "DE-Kli",
+        "site_a_n": 53380,
+        "site_a_RMSE": 30.895926742197094,
+        "site_b": "US-Ne1",
+        "site_b_n": 45323,
+        "site_b_RMSE": 26.33529162830985
+      },
+      {
+        "excluded_pair": [
+          "DE-Kli",
+          "US-Ne2"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "H_train_n": 203668,
+        "site_a": "DE-Kli",
+        "site_a_n": 53380,
+        "site_a_RMSE": 31.226102685015068,
+        "site_b": "US-Ne2",
+        "site_b_n": 47429,
+        "site_b_RMSE": 25.635850167990448
+      },
+      {
+        "excluded_pair": [
+          "DE-Kli",
+          "US-Ne3"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "H_train_n": 204192,
+        "site_a": "DE-Kli",
+        "site_a_n": 53380,
+        "site_a_RMSE": 32.11227959049099,
+        "site_b": "US-Ne3",
+        "site_b_n": 46905,
+        "site_b_RMSE": 24.50314743683355
+      },
+      {
+        "excluded_pair": [
+          "US-CRT",
+          "US-Ne1"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "H_train_n": 238122,
+        "site_a": "US-CRT",
+        "site_a_n": 21032,
+        "site_a_RMSE": 37.63129821543241,
+        "site_b": "US-Ne1",
+        "site_b_n": 45323,
+        "site_b_RMSE": 25.720301355028838
+      },
+      {
+        "excluded_pair": [
+          "US-CRT",
+          "US-Ne2"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "H_train_n": 236016,
+        "site_a": "US-CRT",
+        "site_a_n": 21032,
+        "site_a_RMSE": 38.35971217859439,
+        "site_b": "US-Ne2",
+        "site_b_n": 47429,
+        "site_b_RMSE": 25.51032762041732
+      },
+      {
+        "excluded_pair": [
+          "US-CRT",
+          "US-Ne3"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "H_train_n": 236540,
+        "site_a": "US-CRT",
+        "site_a_n": 21032,
+        "site_a_RMSE": 37.39849753459051,
+        "site_b": "US-Ne3",
+        "site_b_n": 46905,
+        "site_b_RMSE": 24.151719697040235
+      },
+      {
+        "excluded_pair": [
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne3"
+        ],
+        "H_train_n": 211725,
+        "site_a": "US-Ne1",
+        "site_a_n": 45323,
+        "site_a_RMSE": 27.552792026447637,
+        "site_b": "US-Ne2",
+        "site_b_n": 47429,
+        "site_b_RMSE": 27.178694996175597
+      },
+      {
+        "excluded_pair": [
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne2"
+        ],
+        "H_train_n": 212249,
+        "site_a": "US-Ne1",
+        "site_a_n": 45323,
+        "site_a_RMSE": 26.629051419782552,
+        "site_b": "US-Ne3",
+        "site_b_n": 46905,
+        "site_b_RMSE": 24.79617176171019
+      },
+      {
+        "excluded_pair": [
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "H_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1"
+        ],
+        "H_train_n": 210143,
+        "site_a": "US-Ne2",
+        "site_a_n": 47429,
+        "site_a_RMSE": 30.771071829094183,
+        "site_b": "US-Ne3",
+        "site_b_n": 46905,
+        "site_b_RMSE": 31.344990456005302
+      }
+    ],
+    "cro6_crossfit_audit": [
+      {
+        "target_site": "DE-Geb",
+        "calibration_site": "DE-Kli",
+        "H_error_outer_excluded_site": "DE-Geb",
+        "risk_training_sites": [
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 160689,
+        "target_n": 90408,
+        "calibration_n": 53380
+      },
+      {
+        "target_site": "DE-Geb",
+        "calibration_site": "US-CRT",
+        "H_error_outer_excluded_site": "DE-Geb",
+        "risk_training_sites": [
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 193037,
+        "target_n": 90408,
+        "calibration_n": 21032
+      },
+      {
+        "target_site": "DE-Geb",
+        "calibration_site": "US-Ne1",
+        "H_error_outer_excluded_site": "DE-Geb",
+        "risk_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 168746,
+        "target_n": 90408,
+        "calibration_n": 45323
+      },
+      {
+        "target_site": "DE-Geb",
+        "calibration_site": "US-Ne2",
+        "H_error_outer_excluded_site": "DE-Geb",
+        "risk_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "risk_train_n": 166640,
+        "target_n": 90408,
+        "calibration_n": 47429
+      },
+      {
+        "target_site": "DE-Geb",
+        "calibration_site": "US-Ne3",
+        "H_error_outer_excluded_site": "DE-Geb",
+        "risk_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "risk_train_n": 167164,
+        "target_n": 90408,
+        "calibration_n": 46905
+      },
+      {
+        "target_site": "DE-Kli",
+        "calibration_site": "DE-Geb",
+        "H_error_outer_excluded_site": "DE-Kli",
+        "risk_training_sites": [
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 160689,
+        "target_n": 53380,
+        "calibration_n": 90408
+      },
+      {
+        "target_site": "DE-Kli",
+        "calibration_site": "US-CRT",
+        "H_error_outer_excluded_site": "DE-Kli",
+        "risk_training_sites": [
+          "DE-Geb",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 230065,
+        "target_n": 53380,
+        "calibration_n": 21032
+      },
+      {
+        "target_site": "DE-Kli",
+        "calibration_site": "US-Ne1",
+        "H_error_outer_excluded_site": "DE-Kli",
+        "risk_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 205774,
+        "target_n": 53380,
+        "calibration_n": 45323
+      },
+      {
+        "target_site": "DE-Kli",
+        "calibration_site": "US-Ne2",
+        "H_error_outer_excluded_site": "DE-Kli",
+        "risk_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "risk_train_n": 203668,
+        "target_n": 53380,
+        "calibration_n": 47429
+      },
+      {
+        "target_site": "DE-Kli",
+        "calibration_site": "US-Ne3",
+        "H_error_outer_excluded_site": "DE-Kli",
+        "risk_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "risk_train_n": 204192,
+        "target_n": 53380,
+        "calibration_n": 46905
+      },
+      {
+        "target_site": "US-CRT",
+        "calibration_site": "DE-Geb",
+        "H_error_outer_excluded_site": "US-CRT",
+        "risk_training_sites": [
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 193037,
+        "target_n": 21032,
+        "calibration_n": 90408
+      },
+      {
+        "target_site": "US-CRT",
+        "calibration_site": "DE-Kli",
+        "H_error_outer_excluded_site": "US-CRT",
+        "risk_training_sites": [
+          "DE-Geb",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 230065,
+        "target_n": 21032,
+        "calibration_n": 53380
+      },
+      {
+        "target_site": "US-CRT",
+        "calibration_site": "US-Ne1",
+        "H_error_outer_excluded_site": "US-CRT",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 238122,
+        "target_n": 21032,
+        "calibration_n": 45323
+      },
+      {
+        "target_site": "US-CRT",
+        "calibration_site": "US-Ne2",
+        "H_error_outer_excluded_site": "US-CRT",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "risk_train_n": 236016,
+        "target_n": 21032,
+        "calibration_n": 47429
+      },
+      {
+        "target_site": "US-CRT",
+        "calibration_site": "US-Ne3",
+        "H_error_outer_excluded_site": "US-CRT",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "risk_train_n": 236540,
+        "target_n": 21032,
+        "calibration_n": 46905
+      },
+      {
+        "target_site": "US-Ne1",
+        "calibration_site": "DE-Geb",
+        "H_error_outer_excluded_site": "US-Ne1",
+        "risk_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 168746,
+        "target_n": 45323,
+        "calibration_n": 90408
+      },
+      {
+        "target_site": "US-Ne1",
+        "calibration_site": "DE-Kli",
+        "H_error_outer_excluded_site": "US-Ne1",
+        "risk_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 205774,
+        "target_n": 45323,
+        "calibration_n": 53380
+      },
+      {
+        "target_site": "US-Ne1",
+        "calibration_site": "US-CRT",
+        "H_error_outer_excluded_site": "US-Ne1",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 238122,
+        "target_n": 45323,
+        "calibration_n": 21032
+      },
+      {
+        "target_site": "US-Ne1",
+        "calibration_site": "US-Ne2",
+        "H_error_outer_excluded_site": "US-Ne1",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne3"
+        ],
+        "risk_train_n": 211725,
+        "target_n": 45323,
+        "calibration_n": 47429
+      },
+      {
+        "target_site": "US-Ne1",
+        "calibration_site": "US-Ne3",
+        "H_error_outer_excluded_site": "US-Ne1",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne2"
+        ],
+        "risk_train_n": 212249,
+        "target_n": 45323,
+        "calibration_n": 46905
+      },
+      {
+        "target_site": "US-Ne2",
+        "calibration_site": "DE-Geb",
+        "H_error_outer_excluded_site": "US-Ne2",
+        "risk_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "risk_train_n": 166640,
+        "target_n": 47429,
+        "calibration_n": 90408
+      },
+      {
+        "target_site": "US-Ne2",
+        "calibration_site": "DE-Kli",
+        "H_error_outer_excluded_site": "US-Ne2",
+        "risk_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "risk_train_n": 203668,
+        "target_n": 47429,
+        "calibration_n": 53380
+      },
+      {
+        "target_site": "US-Ne2",
+        "calibration_site": "US-CRT",
+        "H_error_outer_excluded_site": "US-Ne2",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "risk_train_n": 236016,
+        "target_n": 47429,
+        "calibration_n": 21032
+      },
+      {
+        "target_site": "US-Ne2",
+        "calibration_site": "US-Ne1",
+        "H_error_outer_excluded_site": "US-Ne2",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne3"
+        ],
+        "risk_train_n": 211725,
+        "target_n": 47429,
+        "calibration_n": 45323
+      },
+      {
+        "target_site": "US-Ne2",
+        "calibration_site": "US-Ne3",
+        "H_error_outer_excluded_site": "US-Ne2",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1"
+        ],
+        "risk_train_n": 210143,
+        "target_n": 47429,
+        "calibration_n": 46905
+      },
+      {
+        "target_site": "US-Ne3",
+        "calibration_site": "DE-Geb",
+        "H_error_outer_excluded_site": "US-Ne3",
+        "risk_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "risk_train_n": 167164,
+        "target_n": 46905,
+        "calibration_n": 90408
+      },
+      {
+        "target_site": "US-Ne3",
+        "calibration_site": "DE-Kli",
+        "H_error_outer_excluded_site": "US-Ne3",
+        "risk_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "risk_train_n": 204192,
+        "target_n": 46905,
+        "calibration_n": 53380
+      },
+      {
+        "target_site": "US-Ne3",
+        "calibration_site": "US-CRT",
+        "H_error_outer_excluded_site": "US-Ne3",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "risk_train_n": 236540,
+        "target_n": 46905,
+        "calibration_n": 21032
+      },
+      {
+        "target_site": "US-Ne3",
+        "calibration_site": "US-Ne1",
+        "H_error_outer_excluded_site": "US-Ne3",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne2"
+        ],
+        "risk_train_n": 212249,
+        "target_n": 46905,
+        "calibration_n": 45323
+      },
+      {
+        "target_site": "US-Ne3",
+        "calibration_site": "US-Ne2",
+        "H_error_outer_excluded_site": "US-Ne3",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1"
+        ],
+        "risk_train_n": 210143,
+        "target_n": 46905,
+        "calibration_n": 47429
+      }
+    ],
+    "external_deployment_audit": [
+      {
+        "calibration_site": "DE-Geb",
+        "risk_training_sites": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 214069,
+        "calibration_n": 90408,
+        "external_n": 170188
+      },
+      {
+        "calibration_site": "DE-Kli",
+        "risk_training_sites": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 251097,
+        "calibration_n": 53380,
+        "external_n": 170188
+      },
+      {
+        "calibration_site": "US-CRT",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 283445,
+        "calibration_n": 21032,
+        "external_n": 170188
+      },
+      {
+        "calibration_site": "US-Ne1",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne2",
+          "US-Ne3"
+        ],
+        "risk_train_n": 259154,
+        "calibration_n": 45323,
+        "external_n": 170188
+      },
+      {
+        "calibration_site": "US-Ne2",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne3"
+        ],
+        "risk_train_n": 257048,
+        "calibration_n": 47429,
+        "external_n": 170188
+      },
+      {
+        "calibration_site": "US-Ne3",
+        "risk_training_sites": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2"
+        ],
+        "risk_train_n": 257572,
+        "calibration_n": 46905,
+        "external_n": 170188
+      }
+    ]
+  },
+  "eta_interpretation_boundary": {
+    "primary_manuscript_decision": "Do not use measured-H-only records to claim complete daily ETa validation. The existing ETa calculation is retained only as an energy-balance-derived error-propagation analysis and must not be described as validation against independently observed actual evapotranspiration.",
+    "reason": "H_F_MDS_QC=0 filters individual half-hour/hour records; summing only those records does not reconstruct a complete day."
+  },
+  "site_splits": {
+    "development": [
+      "DE-Geb",
+      "DE-Kli",
+      "US-CRT",
+      "US-Ne1",
+      "US-Ne2",
+      "US-Ne3"
+    ],
+    "external": [
+      "DE-RuS",
+      "FR-Aur",
+      "FR-EM2"
+    ],
+    "mead_holdout": [
+      "US-Ne1",
+      "US-Ne2",
+      "US-Ne3"
+    ],
+    "loso": [
+      {
+        "test": "DE-Geb",
+        "train": [
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ]
+      },
+      {
+        "test": "DE-Kli",
+        "train": [
+          "DE-Geb",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ]
+      },
+      {
+        "test": "US-CRT",
+        "train": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-Ne1",
+          "US-Ne2",
+          "US-Ne3"
+        ]
+      },
+      {
+        "test": "US-Ne1",
+        "train": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne2",
+          "US-Ne3"
+        ]
+      },
+      {
+        "test": "US-Ne2",
+        "train": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne3"
+        ]
+      },
+      {
+        "test": "US-Ne3",
+        "train": [
+          "DE-Geb",
+          "DE-Kli",
+          "US-CRT",
+          "US-Ne1",
+          "US-Ne2"
+        ]
+      }
+    ],
+    "nested_excluded_pairs": [
+      [
+        "DE-Geb",
+        "DE-Kli"
+      ],
+      [
+        "DE-Geb",
+        "US-CRT"
+      ],
+      [
+        "DE-Geb",
+        "US-Ne1"
+      ],
+      [
+        "DE-Geb",
+        "US-Ne2"
+      ],
+      [
+        "DE-Geb",
+        "US-Ne3"
+      ],
+      [
+        "DE-Kli",
+        "US-CRT"
+      ],
+      [
+        "DE-Kli",
+        "US-Ne1"
+      ],
+      [
+        "DE-Kli",
+        "US-Ne2"
+      ],
+      [
+        "DE-Kli",
+        "US-Ne3"
+      ],
+      [
+        "US-CRT",
+        "US-Ne1"
+      ],
+      [
+        "US-CRT",
+        "US-Ne2"
+      ],
+      [
+        "US-CRT",
+        "US-Ne3"
+      ],
+      [
+        "US-Ne1",
+        "US-Ne2"
+      ],
+      [
+        "US-Ne1",
+        "US-Ne3"
+      ],
+      [
+        "US-Ne2",
+        "US-Ne3"
+      ]
+    ]
+  },
+  "operational_screening": {
+    "flux_bins": 8,
+    "working_point": 0.85,
+    "risk_quantile": 0.8,
+    "fusion_residual_weight": 0.35,
+    "fusion_direct_weight": 0.65
+  },
+  "nested_weight_search": {
+    "seed": 20260731,
+    "grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ]
+  }
+}
